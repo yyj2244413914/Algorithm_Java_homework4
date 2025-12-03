@@ -110,49 +110,4 @@ public class BusSystemGraph {
             }
         }
     }
-
-    /**
-     * 主方法：测试公交系统图的功能
-     */
-    public static void main(String[] args) {
-        // 1. 创建公交站点对象
-        Busstop stop1 = new Busstop("火车站", 0);    // 编号0：火车站
-        Busstop stop2 = new Busstop("市政府", 1);    // 编号1：市政府
-        Busstop stop3 = new Busstop("人民广场", 2);  // 编号2：人民广场
-        Busstop stop4 = new Busstop("体育馆", 3);    // 编号3：体育馆
-        Busstop stop5 = new Busstop("汽车站", 4);    // 编号4：汽车站
-        
-        // 将站点放入列表（用于初始化图）
-        List<Busstop> stopsList = Arrays.asList(stop1, stop2, stop3, stop4, stop5);
-
-        // 2. 创建距离矩阵（随机生成1-10的距离）
-        int stopCount = stopsList.size(); // 站点数量
-        int[][] distanceMatrix = new int[stopCount][stopCount]; // 初始化矩阵
-        Random random = new Random(); // 随机数生成器
-        
-        // 填充矩阵值
-        for (int i = 0; i < stopCount; i++) {
-            for (int j = 0; j < stopCount; j++) {
-                if (i == j) {
-                    // 站点到自身的距离为0
-                    distanceMatrix[i][j] = 0;
-                } else {
-                    // 生成1-10的随机距离
-                    distanceMatrix[i][j] = random.nextInt(10) + 1;
-                }
-            }
-        }
-
-        // 3. 创建公交系统图对象
-        BusSystemGraph busGraph = new BusSystemGraph(stopsList, distanceMatrix);
-
-        // 4. 添加公交线路边
-        busGraph.addBidirectionalEdge(stop1, stop2, "1路", "5路"); // 1路、5路：火车站↔市政府
-        busGraph.addBidirectionalEdge(stop2, stop3, "1路");        // 1路：市政府↔人民广场
-        busGraph.addBidirectionalEdge(stop3, stop4, "1路", "3路"); // 1路、3路：人民广场↔体育馆
-        busGraph.addBidirectionalEdge(stop2, stop5, "5路");        // 5路：市政府↔汽车站
-
-        // 5. 打印整个公交系统图
-        busGraph.printGraph();
-    }
 }
