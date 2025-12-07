@@ -73,6 +73,9 @@ public class GraphBuilder {
                 }
             }
             
+            // 将按顺序的线路站点映射设置到公交系统图中
+            graph.setRouteStopsMap(routeStopsMap);
+            
             System.out.println("成功构建公交系统图！");
             System.out.println("总站点数：" + stopMap.size());
             System.out.println("总线路数：" + routeStopsMap.size());
